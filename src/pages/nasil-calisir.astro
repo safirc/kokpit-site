@@ -1,0 +1,141 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const kontroller = [
+  { name: 'POS satışı ve muhasebe cirosu tutuyor', ok: true },
+  { name: 'Tüm ekranlar açılıyor', ok: true },
+  { name: 'Zayi satırlarında birim ve tutar kuralı', ok: true },
+  { name: 'Stok sayımı ile reçete tüketimi', ok: false },
+  { name: 'Gece yedekleri zamanında geldi', ok: true },
+  { name: 'Geçen ay muhasebede kesinleşti', ok: false },
+];
+---
+<Base title="Nasıl çalışır" description="Kokpit mevcut POS, envanter ve muhasebe sistemlerinizi okur, her yüklemede kontrol eder, tek tanım sözlüğüyle çevirir ve her role kendi ekranını sunar.">
+
+<header class="phero dots">
+  <div class="wrap stack">
+    <p class="eyebrow">Nasıl çalışır</p>
+    <h1 class="h1">Ham kayıttan karara, dört adımda.</h1>
+    <p class="lead" style="max-width:680px">Kokpit sistemlerinizi değiştirmez. Mevcut kaynaklarınızı okur, kontrol eder, tek dile çevirir ve doğru kişiye doğru soruyla sunar.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:104px">
+  <div class="wrap stack" style="gap:40px">
+    <div class="flow rv" role="img" aria-label="Kaynaklardan Kokpit'e, Kokpit'ten rollere veri akışı">
+      <div class="flow__col">
+        <span class="mono flow__label">Kaynaklar</span>
+        <span>POS satışları</span><span>Envanter: zayi, transfer, sayım</span><span>Muhasebe kayıtları</span><span>Google yorumları</span><span>Tablolar ve yedekler</span>
+      </div>
+      <div class="flow__line" aria-hidden="true"></div>
+      <div class="flow__col flow__col--core">
+        <span class="mono flow__label">Kokpit</span>
+        <span><b>Topla.</b> Her gece kendiliğinden.</span><span><b>Kontrol et.</b> Her yüklemede.</span><span><b>Tanımla.</b> Tek sözlükle.</span><span><b>Cevapla.</b> Rol rol.</span>
+      </div>
+      <div class="flow__line" aria-hidden="true"></div>
+      <div class="flow__col flow__col--out">
+        <span class="mono flow__label">Sonuç</span>
+        <span>Ortaklara finans</span><span>Yönetime performans</span><span>Satışa satış</span><span>Herkese İşler</span><span class="amber">Yapay zekâya Türkçe soru</span>
+      </div>
+    </div>
+    <ol class="grid steps rv">
+      <li class="card"><span class="n">01</span><h3>Topla</h3><p>POS, envanter, muhasebe, yedekler, Google yorumları ve çalışan anketleri kendiliğinden gelir.</p></li>
+      <li class="card"><span class="n">02</span><h3>Kontrol et</h3><p>Her yüklemede veri güvencesi kontrolleri çalışır. Eski kaynaklar, eksik dönemler ve geçici aylar kimse rakamı okumadan işaretlenir.</p></li>
+      <li class="card"><span class="n">03</span><h3>Tanımla</h3><p>Tek bir sözlük her rakamın ne demek olduğunu ve nasıl hesaplandığını söyler. Karar bekleyen varsayımlar açıkça listelenir.</p></li>
+      <li class="card card--night"><span class="n n--accent">04</span><h3>Cevapla</h3><p>Her rol için ekranlar, değişimi açıklayan içgörü kartları ve aynı veriyi okuyan, Türkçe soru alan yapay zekâ asistanı.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap split" style="align-items:center">
+    <div class="stack rv">
+      <p class="eyebrow" style="margin:0">Güven</p>
+      <h2 class="h2">Kokpit ne kadar emin olduğunu söyler</h2>
+      <p class="lead">Her rakam kaynağını, tazeliğini ve kesinliğini yanında taşır. Bir şey eksikse, siz fark etmeden önce platform söyler.</p>
+      <ul class="ticks">
+        <li><b>Kesin ve geçici aylar.</b> Muhasebede oturmamış ay açıkça işaretlenir; rakamın değişebileceğini bilirsiniz.</li>
+        <li><b>Kaynak tazeliği.</b> Her kaynağın en son ne zaman geldiği ve eksik dönemler tek listede.</li>
+        <li><b>Açık sorular.</b> Hangi rakamın kimden cevap beklediği ve bu arada hangi varsayımla işlendiği.</li>
+        <li><b>Rol bazlı yetki.</b> Herkes yalnız rolünün gerektirdiğini görür; yapay zekâ asistanı da aynı sınırla çalışır.</li>
+      </ul>
+    </div>
+    <figure class="checks wide rv" aria-label="Veri güvencesi ekranının örnek görünümü">
+      <div class="checks__head"><strong>Veri güvencesi</strong><span class="chip">Örnek görünüm</span></div>
+      {kontroller.map((k) => (
+        <div class="checks__row"><span>{k.name}</span><span class={`chip ${k.ok ? 'ok' : 'warn'}`}>{k.ok ? 'Geçti' : 'Dikkat'}</span></div>
+      ))}
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:44px">
+      <p class="eyebrow">Mimari</p>
+      <h2 class="h2">Her işletmeye kendi kurulumu</h2>
+      <p class="lead" style="margin-top:14px">Kokpit tek bir ortak ürün kodundan, her işletme için ayrı kurulur. Ürün herkes için aynı kalır, veri ve ayarlar size aittir.</p>
+    </div>
+    <div class="grid rv" style="--min: 260px">
+      <div class="card"><h3>Ayrı uygulama ve veritabanı</h3><p>Uygulama, veritabanı, dosya alanı, kimlik bilgileri ve bağlantılar her işletme için ayrıdır.</p></div>
+      <div class="card"><h3>Ayarla uyarlanır</h3><p>Sektör, şube ve organizasyon yapısı, muhasebe sistemi ve iş kuralları yapılandırma ve modül ayarlarıyla tanımlanır.</p></div>
+      <div class="card"><h3>Bağlantı bileşenleri</h3><p>Her POS, envanter ve muhasebe sistemi kendi bağlantı bileşeniyle okunur. Yeni bir sistem, çekirdeği değiştirmeden eklenir.</p></div>
+      <div class="card card--night"><h3>Otomatik güncelleme</h3><p>Kurulum, veritabanı geçişleri ve sürüm güncellemeleri tekrarlanabilir ve otomatik. Yeni özellikler her işletmeye aynı yoldan ulaşır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="rv" style="max-width:720px;margin-bottom:44px">
+      <p class="eyebrow">Başlangıç</p>
+      <h2 class="h2">Kurulum nasıl ilerler</h2>
+      <p class="lead" style="margin-top:14px">Sizden istenen, kaynaklarınıza erişim ve tanımlar üzerinde birkaç karar. Gerisini biz yürütürüz.</p>
+    </div>
+    <ol class="grid steps rv">
+      <li class="card card--soft"><span class="mono s">Adım 1</span><h3>Tanışma</h3><p>İşletmenizi, şubelerinizi ve cevap aradığınız soruları dinleriz.</p></li>
+      <li class="card card--soft"><span class="mono s">Adım 2</span><h3>Bağlantılar</h3><p>POS, envanter ve muhasebe kaynaklarınızı salt okunur bağlarız.</p></li>
+      <li class="card card--soft"><span class="mono s">Adım 3</span><h3>Tanımlar</h3><p>Ciro, zayi, hedef gibi tanımları ve rolleri sizinle birlikte netleştiririz.</p></li>
+      <li class="card card--night"><span class="mono s s--accent">Adım 4</span><h3>Canlı</h3><p>Ekipleriniz kendi ekranlarıyla başlar, yeni modüller aynı temele eklenir.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div style="padding-top:120px"></div>
+<CtaBand title="Kendi verinizle görün." text="Kısa bir görüşmede hangi kaynaklarınızın hazır olduğunu ve ilk hangi soruları cevaplayabileceğimizi çıkaralım." />
+<div style="padding-bottom:120px"></div>
+
+</Base>
+
+<style>
+  .phero { background-color: var(--night); color: #f4f3ee; padding: 88px 0 104px; }
+  .phero .eyebrow { color: var(--accent); }
+  .phero .lead { color: var(--night-text); }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; }
+  .flow__col { flex: 1 1 240px; min-width: 0; background: var(--white); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .flow__col > span:not(.flow__label) { padding: 10px 14px; border-radius: 12px; background: var(--paper); font-weight: 600; }
+  .flow__label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .flow__col--core { flex-basis: 280px; background: var(--night); border-color: var(--night); color: #f4f3ee; }
+  .flow__col--core .flow__label { color: var(--accent); }
+  .flow__col--core > span:not(.flow__label) { background: transparent; border: 1px solid #2e4452; font-weight: 400; color: var(--night-text); }
+  .flow__col--core b { color: #f4f3ee; }
+  .flow__col--out > span:not(.flow__label) { background: var(--teal-soft); }
+  .flow__col--out > span.amber { background: var(--amber-soft); }
+  .flow__line { flex: 0 0 56px; align-self: center; height: 2px; background-image: linear-gradient(90deg, var(--accent) 50%, transparent 50%); background-size: 12px 2px; animation: flow 1s linear infinite; }
+  @keyframes flow { to { background-position: 24px 0; } }
+  @media (max-width: 860px) { .flow { gap: 16px; } .flow__line { display: none; } }
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .n { font-family: var(--font-display); font-size: 44px; font-weight: 800; line-height: 1; color: #8a867a; }
+  .n--accent, .s--accent { color: var(--accent) !important; }
+  .s { font-size: 13px; color: var(--teal); }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .ticks li { position: relative; padding-left: 42px; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-weight: 700; }
+  .checks { margin: 0; background: var(--night); color: #f4f3ee; border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 40px 80px -40px rgba(12,26,34,.6); }
+  .checks__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 18px; }
+  .checks__head .chip { background: var(--night-line); color: var(--night-text); }
+  .checks__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #13252f; font-size: 15px; }
+  .chip.ok { background: #1e4a44; color: #bfede4; }
+  .chip.warn { background: #4a3a12; color: #f5d58e; }
+</style>

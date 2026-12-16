@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/instrument-sans/400.css';
+import '@fontsource/instrument-sans/500.css';
+import '@fontsource/instrument-sans/600.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props { title: string; description: string; }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname;
+const fullTitle = title === site.name ? `${site.name}: ${site.tagline}` : `${title} | ${site.name}`;
+const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta name="theme-color" content="#0c1a22" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <a class="sr-only" href="#icerik">İçeriğe geç</a>
+  <nav class="topnav" aria-label="Ana menü">
+    <div class="wrap topnav__row">
+      <a href="/" class="brand" aria-label="Kokpit ana sayfa">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 22a11 11 0 1 1 22 0"/><path d="M16 22l6-8"/><circle cx="16" cy="22" r="1.8" fill="var(--accent)"/></svg>
+        <span>Kokpit</span>
+      </a>
+      <div class="topnav__links">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a href="/demo/" class="btn btn--accent topnav__cta" aria-current={path === '/demo/' ? 'page' : undefined}>Demo iste</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="icerik"><slot /></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__row">
+        <div class="footer__brand">
+          <strong>Kokpit</strong>
+          <span>{site.tagline} Türkiye'de geliştirildi.</span>
+        </div>
+        <div class="footer__cols">
+          <div><strong>Ürün</strong><a href="/moduller/">Modüller</a><a href="/nasil-calisir/">Nasıl çalışır</a><a href="/#sss">SSS</a></div>
+          <div><strong>İletişim</strong><a href="/demo/">Demo iste</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}<a href="/kvkk/">KVKK aydınlatma metni</a></div>
+        </div>
+      </div>
+      <div class="footer__base">© {new Date().getFullYear()} Kokpit. Tüm hakları saklıdır.</div>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .topnav { background: var(--night); color: #f4f3ee; border-bottom: 1px solid var(--night-line); padding: 16px 0; }
+  .topnav__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: #f4f3ee; text-decoration: none; font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .brand:hover { color: #f4f3ee; }
+  .topnav__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .topnav__links > a:not(.btn) { color: var(--night-text); text-decoration: none; padding: 12px 14px; font-weight: 500; }
+  .topnav__links > a:not(.btn):hover { color: #f4f3ee; }
+  .topnav__links > a[aria-current='page']:not(.btn) { color: #f4f3ee; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .topnav__cta { min-height: 44px; padding: 0 20px; margin-left: 8px; }
+  .sr-only:focus { position: fixed; top: 8px; left: 8px; width: auto; height: auto; clip: auto; padding: 10px 16px; background: var(--accent); color: var(--night); z-index: 10; border-radius: 8px; }
+  .footer { background: var(--night); color: #a9b8c0; padding: 64px 0 40px; }
+  .footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; margin-bottom: 40px; }
+  .footer__brand { display: flex; flex-direction: column; gap: 10px; max-width: 360px; }
+  .footer__brand strong { font-family: var(--font-display); font-size: 26px; color: #f4f3ee; }
+  .footer__cols { display: flex; flex-wrap: wrap; gap: 48px; }
+  .footer__cols > div { display: flex; flex-direction: column; gap: 8px; }
+  .footer__cols strong { color: #f4f3ee; }
+  .footer a { color: #a9b8c0; }
+  .footer a:hover { color: #f4f3ee; }
+  .footer__base { border-top: 1px solid var(--night-line); padding-top: 24px; font-size: 14px; }
+</style>

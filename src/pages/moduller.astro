@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { moduller, durumSinif } from '../data/moduller';
+
+const say = (s: string) => moduller.filter((m) => m.status === s).length;
+---
+<Base title="Modüller" description="Finans, satış, ürün ve fiyat, zayi ve stok, prim, müşteri deneyimi, İşler ve yapay zekâ asistanı: Kokpit modülleri aynı veriyi ve aynı tanımları paylaşır.">
+
+<header class="phero dots">
+  <div class="wrap stack">
+    <p class="eyebrow">Modüller</p>
+    <h1 class="h1">Tek platform. Her ekip için bir modül.</h1>
+    <p class="lead" style="max-width:680px">Modüller aynı veriyi, aynı tanımları ve aynı yetkileri paylaşır. Finansla başlayıp satışa, operasyona ve ekibe genişlerken yeni bir sistem öğrenmezsiniz.</p>
+    <div class="counts">
+      <span class="chip chip--ready">Hazır: {say('Hazır')}</span>
+      <span class="chip chip--soon">Yakında: {say('Yakında')}</span>
+      <span class="chip chip--plan">Planlanıyor: {say('Planlanıyor')}</span>
+    </div>
+  </div>
+</header>
+
+<section class="section" style="padding-top:80px">
+  <div class="wrap layout">
+    <nav class="index" aria-label="Modül listesi">
+      <ol>
+        {moduller.map((m) => (
+          <li><a href={`#${m.slug}`}><span><strong>{m.name}</strong><small>{m.short}</small></span><span class={`chip ${durumSinif[m.status]}`}>{m.status}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+    <div class="panels">
+      {moduller.map((m, i) => (
+        <article id={m.slug} class="panel rv">
+          <div class="panel__head">
+            <div>
+              <span class="mono num">Modül {String(i + 1).padStart(2, '0')}</span>
+              <h2>{m.name}</h2>
+            </div>
+            <span class={`chip ${durumSinif[m.status]}`}>{m.status}</span>
+          </div>
+          <blockquote>“{m.question}”</blockquote>
+          <p class="desc">{m.desc}</p>
+          <div>
+            <h3 class="mono label">İçindekiler</h3>
+            <ul class="parts">{m.parts.map((p) => <li>{p}</li>)}</ul>
+          </div>
+          <div class="facts">
+            <div class="facts__night"><span class="mono">Kimin için</span><p>{m.who}</p></div>
+            <div class="facts__teal"><span class="mono">Size kazandırdığı</span><p>{m.value}</p></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="wrap">
+    <div class="rv" style="max-width:720px;margin-bottom:44px">
+      <p class="eyebrow">Her modülde ortak</p>
+      <h2 class="h2">Modüller ayrı, temel tek</h2>
+    </div>
+    <div class="grid rv">
+      <div class="card card--soft"><h3>Tek veri katmanı</h3><p>POS, envanter ve muhasebe verisi bir kez toplanır, her modül aynı kaynaktan okur.</p></div>
+      <div class="card card--soft"><h3>Tek tanım sözlüğü</h3><p>Ciro, çek, zayi ya da EBITDA her ekranda aynı anlama gelir.</p></div>
+      <div class="card card--soft"><h3>Rol bazlı yetki</h3><p>Bir kişinin hangi modülde neyi göreceği tek yerden yönetilir.</p></div>
+      <div class="card card--soft"><h3>Açıp kapatılabilir</h3><p>Modüller işletme bazında ayarla açılır. İhtiyacınız olmayan ekran karşınıza çıkmaz.</p></div>
+    </div>
+  </div>
+</section>
+
+<div style="padding-top:120px"></div>
+<CtaBand title="Hangi modülle başlamalısınız?" text="Çoğu işletme finans ve satışla başlar, zayi ve stokla devam eder. İşletmenize uygun sırayı birlikte çıkaralım." />
+<div style="padding-bottom:120px"></div>
+
+</Base>
+
+<style>
+  .phero { background-color: var(--night); color: #f4f3ee; padding: 88px 0 96px; }
+  .phero .eyebrow { color: var(--accent); }
+  .phero .lead { color: var(--night-text); }
+  .counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .counts .chip { font-size: 13px; padding: 6px 14px; }
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .index { flex: 1 1 300px; min-width: 0; }
+  @media (min-width: 960px) { .index { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; } }
+  .index ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .index a { min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background .2s, color .2s; }
+  .index a:hover { background: var(--night-2); color: #f4f3ee; border-color: var(--night-2); }
+  .index a span:first-child { display: flex; flex-direction: column; }
+  .index small { font-size: 14px; opacity: .75; }
+  .panels { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .panel { scroll-margin-top: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 26px; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 26px; }
+  .panel:target { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(227,167,59,.25); }
+  .panel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .panel__head > div { display: flex; flex-direction: column; gap: 8px; }
+  .num { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+  .panel h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; }
+  .panel__head .chip { font-size: 13px; padding: 6px 14px; }
+  blockquote { margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 28px); line-height: 1.25; padding: 22px 26px; background: var(--paper); border-radius: 18px; }
+  .desc { font-size: 18px; color: var(--ink-2); }
+  .label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .parts li { padding: 8px 14px; border-radius: 999px; border: 1px solid #dad6cb; background: var(--paper-2); font-size: 15px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .facts > div { border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 17px; }
+  .facts span { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .facts__night { background: var(--night-2); color: #f4f3ee; }
+  .facts__night span { color: var(--accent); }
+  .facts__teal { background: var(--teal-soft); }
+  .facts__teal span { color: var(--teal-dark); }
+</style>

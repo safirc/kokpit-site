@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const boyutlar = ['1 nokta', '2 ile 5', '6 ile 15', '16 ve üzeri'];
+---
+<Base title="Demo iste" description="Kokpit için demo talep edin. Kendi işletmenize benzer bir örnek üzerinden platformu gösterelim.">
+
+<section class="demo dots">
+  <div class="wrap demo__row">
+    <div class="demo__copy">
+      <p class="eyebrow">Demo iste</p>
+      <h1 class="h1" style="font-size:clamp(40px,5vw,68px)">İşletmenizin kokpitini birlikte kuralım.</h1>
+      <p class="lead">Formu doldurun, size dönelim. Görüşmede kendi işletmenize benzer bir örnek üzerinden Kokpit'i gösterir, ilk hangi soruları cevaplayabileceğimizi birlikte çıkarırız.</p>
+      <ol class="next">
+        <li><b>Size dönüyoruz.</b> Uygun bir görüşme zamanı belirliyoruz.</li>
+        <li><b>Canlı demo.</b> Modülleri sizin sorularınız üzerinden gösteriyoruz.</li>
+        <li><b>Yol haritası.</b> Hangi kaynakla ve hangi modülle başlayacağınızı netleştiriyoruz.</li>
+      </ol>
+      {(site.email || site.phone) && (
+        <div class="contact">
+          {site.email && <span><small class="mono">E-posta</small><a href={`mailto:${site.email}`}>{site.email}</a></span>}
+          {site.phone && <span><small class="mono">Telefon</small><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></span>}
+        </div>
+      )}
+    </div>
+
+    <div class="formcard">
+      <form id="demo-form" data-endpoint={site.formEndpoint} method="post" action={site.formEndpoint || undefined} novalidate>
+        <h2>Demo talebi</h2>
+        <div class="fields">
+          <label>Ad soyad<input name="ad" required autocomplete="name" /></label>
+          <label>İşletme adı<input name="isletme" required autocomplete="organization" /></label>
+          <label>E-posta<input type="email" name="eposta" required autocomplete="email" /></label>
+          <label>Telefon<input type="tel" name="telefon" autocomplete="tel" /></label>
+        </div>
+        <fieldset>
+          <legend>Kaç satış noktanız var?</legend>
+          <div class="sizes">
+            {boyutlar.map((b, i) => (
+              <label class="size"><input type="radio" name="sube_sayisi" value={b} checked={i === 1} /><span>{b}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <label>Kullandığınız POS ve muhasebe programı<input name="sistemler" placeholder="Örneğin Simpra ve Logo" /></label>
+        <label>En çok hangi soruya cevap arıyorsunuz?<textarea name="mesaj" rows="3"></textarea></label>
+        <label class="hp" aria-hidden="true">Bu alanı boş bırakın<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <label class="consent"><input type="checkbox" name="kvkk" value="okudum" required /><span>Kişisel verilerimin demo talebim kapsamında işlenmesine ilişkin <a href="/kvkk/" target="_blank" rel="noopener">aydınlatma metnini</a> okudum.</span></label>
+        <p class="msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn--dark">Demo talebini gönder</button>
+      </form>
+      <div class="done" role="status" hidden>
+        <span class="done__icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+        <h2>Teşekkürler, talebiniz bize ulaştı.</h2>
+        <p>En kısa sürede size dönüp görüşme zamanını birlikte belirleyeceğiz.</p>
+        <a href="/moduller/">Bu arada modülleri inceleyin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</Base>
+
+<script>
+  const form = document.getElementById('demo-form') as HTMLFormElement | null;
+  if (form) {
+    const msg = form.querySelector('.msg') as HTMLElement;
+    const done = form.parentElement!.querySelector('.done') as HTMLElement;
+    const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const show = (text: string) => { msg.textContent = text; msg.hidden = false; };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.hidden = true;
+      if (!form.checkValidity()) { form.reportValidity(); show('Lütfen zorunlu alanları doldurun.'); return; }
+      const data = new FormData(form);
+      if (data.get('website')) return; // spam trap
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) { show('Form şu an bağlı değil. Lütfen bize e-posta ya da telefonla ulaşın.'); return; }
+      btn.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        form.hidden = true;
+        done.hidden = false;
+      } catch {
+        show('Talebiniz gönderilemedi. Lütfen biraz sonra tekrar deneyin ya da bize e-postayla ulaşın.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .demo { background-color: var(--night); color: #f4f3ee; padding: 80px 0 120px; }
+  .demo__row { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .demo__copy { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .demo .eyebrow { color: var(--accent); margin: 0; }
+  .demo .lead { color: var(--night-text); }
+  .next { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
+  .next li { counter-increment: n; position: relative; padding-left: 50px; color: var(--night-text); min-height: 34px; }
+  .next li::before { content: counter(n); position: absolute; left: 0; top: -4px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #3a5260; display: grid; place-items: center; font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+  .next b { color: #f4f3ee; }
+  .contact { border-top: 1px solid var(--night-line); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 32px; }
+  .contact span { display: flex; flex-direction: column; }
+  .contact small { font-size: 12px; color: #8fa2ac; }
+  .contact a { color: #f4f3ee; }
+  .formcard { flex: 1 1 480px; min-width: 0; background: var(--paper); color: var(--ink); border-radius: 26px; padding: clamp(26px, 4vw, 44px); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); }
+  form { display: flex; flex-direction: column; gap: 18px; }
+  form[hidden] { display: none; }
+  form h2, .done h2 { font-size: 28px; }
+  .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+  input:not([type=radio]):not([type=checkbox]), textarea { width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--white); font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  textarea { resize: vertical; }
+  input:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(14,94,87,.15); }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  legend { font-weight: 600; font-size: 15px; padding: 0; margin-bottom: 8px; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .size { position: relative; }
+  .size input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .size span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--white); font-weight: 600; transition: background .2s, color .2s; }
+  .size input:checked + span { background: var(--night-2); color: #f4f3ee; border-color: var(--night-2); }
+  .size input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .consent { flex-direction: row; gap: 12px; align-items: flex-start; font-weight: 400; font-size: 14px; color: var(--ink-2); }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--teal); flex: 0 0 auto; }
+  .hp { position: absolute; left: -9999px; }
+  .msg { padding: 12px 16px; border-radius: 12px; background: #fbe9e1; color: #7a2e0b; font-size: 15px; }
+  form .btn { min-height: 56px; font-size: 18px; }
+  form .btn:disabled { opacity: .6; cursor: wait; }
+  .done { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 24px 0; }
+  .done[hidden] { display: none; }
+  .done__icon { width: 56px; height: 56px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; }
+  .done p { font-size: 18px; color: var(--ink-2); }
+</style>

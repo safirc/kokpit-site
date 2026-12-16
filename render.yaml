@@ -1,0 +1,52 @@
+# Render Blueprint for the Kokpit marketing site.
+# Lives in its own Render project ("kokpit"), separate from every other project.
+# Changes to this file are applied by Render's Blueprint sync after review.
+projects:
+  - name: kokpit
+    environments:
+      - name: production
+        services:
+          - type: web
+            runtime: static
+            name: kokpit-site
+            branch: main
+            buildCommand: npm ci && npm run build
+            staticPublishPath: ./dist
+            pullRequestPreviewsEnabled: false
+            envVars:
+              - key: NODE_VERSION
+                value: "22"
+              # "true" only once the real domain is live; keeps test URLs out of search results.
+              - key: ALLOW_INDEXING
+                value: "false"
+              # Set in the Render dashboard (values are not kept in git):
+              - key: SITE_URL
+                sync: false
+              - key: PUBLIC_FORM_ENDPOINT
+                sync: false
+              - key: PUBLIC_CONTACT_EMAIL
+                sync: false
+              - key: PUBLIC_CONTACT_PHONE
+                sync: false
+            headers:
+              - path: /*
+                name: X-Content-Type-Options
+                value: nosniff
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: Permissions-Policy
+                value: camera=(), microphone=(), geolocation=()
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000
+              - path: /*
+                name: Content-Security-Policy
+                value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; form-action 'self' https:; frame-ancestors 'none'; base-uri 'self'"
+              - path: /_astro/*
+                name: Cache-Control
+                value: public, max-age=31536000, immutable
