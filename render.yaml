@@ -21,7 +21,7 @@ projects:
                 value: "false"
               # Set in the Render dashboard (values are not kept in git):
               - key: SITE_URL
-                sync: false
+                value: https://kokpit-site-uqbc.onrender.com
               - key: PUBLIC_FORM_ENDPOINT
                 sync: false
               - key: PUBLIC_CONTACT_EMAIL

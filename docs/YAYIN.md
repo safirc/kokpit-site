@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `NODE_VERSION` | `render.yaml` | Derlemede kullanılan Node sürümü (22). |
 | `ALLOW_INDEXING` | `render.yaml` | `true` olursa `robots.txt` arama motorlarına izin verir. Gerçek alan adı canlıya çıkana kadar `false` kalır, test adresi aramada çıkmaz. |
-| `SITE_URL` | Render paneli | Sitenin kalıcı adresi, örn. `https://kokpit.com.tr`. Kanonik bağlantılar için. |
+| `SITE_URL` | `render.yaml` | Sitenin adresi (şimdilik Render adresi). Kanonik bağlantılar için. |
 | `PUBLIC_FORM_ENDPOINT` | Render paneli | Demo formunun POST edildiği adres. Boşsa form gönderim yapmaz ve ziyaretçiye e-posta ya da telefonla ulaşmasını söyler. |
 | `PUBLIC_CONTACT_EMAIL` | Render paneli | Demo sayfasında ve alt bilgide gösterilen e-posta. Boşsa gösterilmez. |
 | `PUBLIC_CONTACT_PHONE` | Render paneli | Aynı şekilde telefon. |
@@ -30,9 +30,11 @@
 
 ## Alan adı
 
+**Karar (21.12.2026):** Şimdilik kendi alan adı alınmıyor. Site Render'ın verdiği adreste yayında: https://kokpit-site-uqbc.onrender.com. `SITE_URL` bu adrese `render.yaml` içinde ayarlı. Aşağıdaki adımlar ileride alan adı alınırsa geçerlidir.
+
 1. Alan adı alınır (örn. `kokpit.com.tr`, TRABİS kayıt kuruluşu üzerinden). Alınmadan önce marka çakışması kontrol edilir.
 2. Render'da `kokpit-site` servisinin **Custom Domains** bölümüne eklenir, verilen DNS kayıtları alan adı sağlayıcısına girilir. HTTPS sertifikası Render tarafından otomatik verilir.
-3. `SITE_URL` gerçek adrese çekilir, `ALLOW_INDEXING` `render.yaml` içinde `true` yapılır, push edilir.
+3. `render.yaml` içindeki `SITE_URL` gerçek adrese çekilir, `ALLOW_INDEXING` `render.yaml` içinde `true` yapılır, push edilir.
 
 ## Güvenlik ve gizlilik
 
