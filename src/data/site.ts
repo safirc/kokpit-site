@@ -9,6 +9,8 @@ export const site = {
   phone: import.meta.env.PUBLIC_CONTACT_PHONE || '',
   // Where the demo form posts (FormData, POST). Empty = form shows a contact fallback.
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT || '',
+  // The hosted demo platform (sample data, login required). Empty = no link is shown. https only.
+  demoUrl: /^https:\/\//.test(import.meta.env.PUBLIC_DEMO_URL || '') ? import.meta.env.PUBLIC_DEMO_URL : '',
 };
 
 export const nav = [

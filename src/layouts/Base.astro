@@ -40,6 +40,7 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
         {nav.map((item) => (
           <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
         ))}
+        {site.demoUrl && <a href={site.demoUrl} target="_blank" rel="noopener">Demo platformu</a>}
         <a href="/demo/" class="btn btn--accent topnav__cta" aria-current={path === '/demo/' ? 'page' : undefined}>Demo iste</a>
       </div>
     </div>
@@ -55,7 +56,7 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
           <span>{site.tagline} Türkiye'de geliştirildi.</span>
         </div>
         <div class="footer__cols">
-          <div><strong>Ürün</strong><a href="/moduller/">Modüller</a><a href="/nasil-calisir/">Nasıl çalışır</a><a href="/#sss">SSS</a></div>
+          <div><strong>Ürün</strong><a href="/moduller/">Modüller</a><a href="/nasil-calisir/">Nasıl çalışır</a><a href="/#sss">SSS</a>{site.demoUrl && <a href={site.demoUrl} target="_blank" rel="noopener">Demo platformu</a>}</div>
           <div><strong>İletişim</strong><a href="/demo/">Demo iste</a>{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}{site.phone && <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}<a href="/kvkk/">KVKK aydınlatma metni</a></div>
         </div>
       </div>

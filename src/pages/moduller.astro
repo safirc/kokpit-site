@@ -15,7 +15,6 @@ const say = (s: string) => moduller.filter((m) => m.status === s).length;
     <div class="counts">
       <span class="chip chip--ready">Hazır: {say('Hazır')}</span>
       <span class="chip chip--soon">Yakında: {say('Yakında')}</span>
-      <span class="chip chip--plan">Planlanıyor: {say('Planlanıyor')}</span>
     </div>
   </div>
 </header>

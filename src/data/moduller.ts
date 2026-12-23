@@ -1,7 +1,7 @@
 // Module catalogue: the single source for the home page grid and the modules page.
-// Status must match what the product really ships: 'Hazır' | 'Yakında' | 'Planlanıyor'.
+// Status must match what the product really ships: 'Hazır' | 'Yakında'.
 
-export type Durum = 'Hazır' | 'Yakında' | 'Planlanıyor';
+export type Durum = 'Hazır' | 'Yakında';
 
 export interface Modul {
   slug: string;
@@ -19,7 +19,6 @@ export interface Modul {
 export const durumSinif: Record<Durum, string> = {
   'Hazır': 'chip--ready',
   'Yakında': 'chip--soon',
-  'Planlanıyor': 'chip--plan',
 };
 
 export const moduller: Modul[] = [
@@ -112,23 +111,5 @@ export const moduller: Modul[] = [
     parts: ['Çalışan memnuniyeti', 'Personel kayıtları', 'Hedef ve takip', 'Şube kadroları'],
     who: 'İK ve yönetim',
     value: 'Ekip sorunlarını ciroya yansımadan görmek.',
-  },
-  {
-    slug: 'satin-alma', name: 'Satın Alma', short: 'Neyi kaça alıyoruz?', status: 'Planlanıyor',
-    line: 'Tedarikçi, sipariş ve fiyat takibi.',
-    question: 'Neyi kimden, kaça alıyoruz ve fiyat nasıl değişiyor?',
-    desc: 'Tedarikçi, sipariş ve alış fiyatı takibi; reçete maliyetiyle aynı veride.',
-    parts: ['Tedarikçiler', 'Siparişler', 'Alış fiyatı seyri'],
-    who: 'Satın alma ve finans',
-    value: 'Maliyet artışını kaynağında yakalamak.',
-  },
-  {
-    slug: 'uretim', name: 'Üretim Planlama', short: 'Ne kadar üretmeli?', status: 'Planlanıyor',
-    line: 'Merkez mutfak için talebe göre üretim.',
-    question: 'Merkez mutfak yarın ne kadar üretmeli?',
-    desc: 'Şube satış ve zayi verisinden merkez üretim için talep tahmini.',
-    parts: ['Talep tahmini', 'Üretim listesi', 'Şube sevkiyatı'],
-    who: 'Merkez üretim',
-    value: 'Az üretip satış kaçırmamak, çok üretip zayi vermemek.',
   },
 ];
