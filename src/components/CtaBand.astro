@@ -1,5 +1,6 @@
 ---
 interface Props { title: string; text: string; }
+import { site } from '../data/site';
 const { title, text } = Astro.props;
 ---
 <section class="section section--tight">
@@ -9,7 +10,9 @@ const { title, text } = Astro.props;
         <h2>{title}</h2>
         <p>{text}</p>
       </div>
-      <a href="/demo/" class="btn btn--accent">Demo iste</a>
+      {site.demoUrl
+        ? <a href={site.demoUrl} target="_blank" rel="noopener" class="btn btn--accent">Demo platformu</a>
+        : <a href="/demo/" class="btn btn--accent">Demo iste</a>}
     </div>
   </div>
 </section>
