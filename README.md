@@ -30,6 +30,6 @@ Node 22 kullanılır (`.nvmrc`).
 
 ## İçerik güncelleme kuralları
 
-- Bir modülün durumu (`Hazır`, `Yakında`, `Planlanıyor`) yalnızca `src/data/moduller.ts` içinde değişir ve ürünün gerçek durumunu yansıtmalıdır.
+- Bir modülün durumu (`Hazır`, `Yakında`) yalnızca `src/data/moduller.ts` içinde değişir ve ürünün gerçek durumunu yansıtmalıdır.
 - Sitede gerçek müşteri verisi, gerçek müşteri adı ya da doğrulanmamış rakam kullanılmaz. Örnek ekranlar "Örnek görünüm" etiketi taşır.
 - Metinlerde uzun çizgi (em-dash) kullanılmaz.
