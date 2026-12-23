@@ -21,7 +21,7 @@ projects:
                 value: "false"
               # Set in the Render dashboard (values are not kept in git):
               - key: SITE_URL
-                value: https://kokpit-site-uqbc.onrender.com
+                value: https://kokpit-site-die3.onrender.com
               # The hosted demo platform; the header and footer link to it.
               - key: PUBLIC_DEMO_URL
                 value: https://kokpit-demo-zgkw.onrender.com
