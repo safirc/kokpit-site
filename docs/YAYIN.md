@@ -31,7 +31,7 @@
 
 ## Alan adı
 
-**Karar (21.12.2026):** Şimdilik kendi alan adı alınmıyor. Site Render'ın verdiği adreste yayında: https://kokpit-site-uqbc.onrender.com. `SITE_URL` bu adrese `render.yaml` içinde ayarlı. Aşağıdaki adımlar ileride alan adı alınırsa geçerlidir.
+**Karar (21.12.2026):** Şimdilik kendi alan adı alınmıyor. Site Render'ın verdiği adreste yayında: https://kokpit-site-die3.onrender.com. `SITE_URL` bu adrese `render.yaml` içinde ayarlı. Aşağıdaki adımlar ileride alan adı alınırsa geçerlidir.
 
 1. Alan adı alınır (örn. `kokpit.com.tr`, TRABİS kayıt kuruluşu üzerinden). Alınmadan önce marka çakışması kontrol edilir.
 2. Render'da `kokpit-site` servisinin **Custom Domains** bölümüne eklenir, verilen DNS kayıtları alan adı sağlayıcısına girilir. HTTPS sertifikası Render tarafından otomatik verilir.
