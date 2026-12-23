@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { integrations } from '../data/site';
+import { integrations, site } from '../data/site';
 import { moduller, durumSinif } from '../data/moduller';
 
 const sorular = [
@@ -32,7 +32,9 @@ const sss = [
       <h1 class="h1">Merkez mutfaktan son şube tezgâhına kadar her lira <span class="accent">görünür ve açıklanmış.</span></h1>
       <p class="lead">Kokpit satış, stok, muhasebe ve insan verisini tek yerde toplar, kontrol eder ve ortakların, yöneticilerin ve şube ekiplerinin gerçekten sorduğu sorulara cevap verir. Her gün, şube şube, gerekçesiyle birlikte.</p>
       <div class="btns">
-        <a href="/demo/" class="btn btn--accent">Demo iste <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        {site.demoUrl
+          ? <a href={site.demoUrl} target="_blank" rel="noopener" class="btn btn--accent">Demo platformu <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          : <a href="/demo/" class="btn btn--accent">Demo iste <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>}
         <a href="/moduller/" class="btn btn--ghost">Modülleri incele</a>
       </div>
     </div>

@@ -13,7 +13,7 @@
 | `NODE_VERSION` | `render.yaml` | Derlemede kullanılan Node sürümü (22). |
 | `ALLOW_INDEXING` | `render.yaml` | `true` olursa `robots.txt` arama motorlarına izin verir. Gerçek alan adı canlıya çıkana kadar `false` kalır, test adresi aramada çıkmaz. |
 | `SITE_URL` | `render.yaml` | Sitenin adresi (şimdilik Render adresi). Kanonik bağlantılar için. |
-| `PUBLIC_DEMO_URL` | `render.yaml` | Demo platformunun adresi. Üst menüde ve alt bilgide "Demo platformu" bağlantısı olarak görünür; boşsa bağlantı gösterilmez. |
+| `PUBLIC_DEMO_URL` | `render.yaml` | Demo platformunun adresi. Doluysa sitedeki sarı düğmeler (üst menü, ana sayfa, sayfa sonu bandı) "Demo platformu" olur ve demoyu yeni sekmede açar; alt bilgide de bağlantısı görünür. Boşsa düğmeler "Demo iste" olarak talep formuna gider. |
 | `PUBLIC_FORM_ENDPOINT` | Render paneli | Demo formunun POST edildiği adres. Boşsa form gönderim yapmaz ve ziyaretçiye e-posta ya da telefonla ulaşmasını söyler. |
 | `PUBLIC_CONTACT_EMAIL` | Render paneli | Demo sayfasında ve alt bilgide gösterilen e-posta. Boşsa gösterilmez. |
 | `PUBLIC_CONTACT_PHONE` | Render paneli | Aynı şekilde telefon. |
